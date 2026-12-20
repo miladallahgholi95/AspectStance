@@ -1,6 +1,6 @@
 # AspectStance
 
-Data and induced aspect assignments for **AspectStance: Aspect-Oriented Stance Detection through
+Generated glosses and induced aspect assignments for **AspectStance: Aspect-Oriented Stance Detection through
 Target-Specific Fine-Grained Clustering**.
 
 Milad Allahgholi and Hossein Rahmani, School of Computer Engineering, Iran University of Science
@@ -12,6 +12,9 @@ AspectStance induces a target-specific inventory of latent aspects without aspec
 conditions a stance classifier on the induced aspect.
 
 ---
+
+See [Training annotations and source data](#training-annotations-and-source-data) for the current files and ID conventions.
+The pipeline and results below describe an earlier experiment. Its cluster counts and scores do not describe the current annotation files.
 
 ## Pipeline
 
@@ -90,15 +93,61 @@ facets a human would recognise.
 
 ---
 
-## What this repository contains
+## Training annotations and source data
 
-| Path | Contents |
+The current release contains 20,038 pairs of derived annotations. The files omit the
+source tweet text, gold stance labels, and other original annotations. Each target
+has two files with matching IDs.
+
+| Path | Columns |
 |---|---|
-| `Datasets/` | The P-Stance and SemEval-2016 Task 6 data used in the experiments |
-| `Clustering Results (Aspects)/` | The induced aspect assignment for every training instance, per target, together with the full contents of each cluster |
+| `Aspects/<dataset>/` | `ID`, `Aspect` (cluster number within this target) |
+| `Glosses/<dataset>/` | `ID`, `Gloss` (generated explanation) |
 
-Aspect assignments are released for the **training** splits. The cluster counts and cluster sizes in
-these files match Tables 4 and 5 of the paper.
+Obtain the source files from the dataset authors. When using these annotations,
+cite the corresponding source papers as well as AspectStance.
+
+- **P-Stance** — [Dataset and access instructions](https://github.com/chuchun8/PStance).
+  Cite [Li et al. (2021)](https://aclanthology.org/2021.findings-acl.208/).
+- **SemEval-2016 Task 6, Subtask A** — [Dataset and terms of use](https://saifmohammad.com/WebPages/StanceDataset.htm).
+  Cite [Mohammad et al. (2016)](https://aclanthology.org/S16-1003/) and the
+  relevant annotation papers on the dataset page. Obtain the source data directly
+  from the authors and follow their redistribution terms.
+
+### Matching records
+
+Each file covers one target. The filename gives the target and annotation type.
+For example, match `Bernie_Sanders_Aspects.csv` with `Bernie_Sanders_Glosses.xlsx`
+on the numeric `ID` column. These keys identify training records, not Twitter
+status IDs. When combining files, use the dataset, target, and ID together.
+
+**P-Stance** (17,224 records). Each original training CSV has one target and no
+ID field. Use its zero-based data record index, excluding the header. Assign the
+index before sorting or filtering. For example, ID 4253 in the Donald Trump
+files refers to the 4,254th data record of `raw_train_trump.csv`. IDs restart
+at zero for each target.
+
+| Filename prefix | Original source | IDs | Records |
+|---|---|---|---:|
+| `Donald_Trump` | `raw_train_trump.csv` | 0–6361 | 6,362 |
+| `Joe_Biden` | `raw_train_biden.csv` | 0–5805 | 5,806 |
+| `Bernie_Sanders` | `raw_train_bernie.csv` | 0–5055 | 5,056 |
+
+**SemEval** (2,814 records). Match the original numeric `ID` field directly.
+The release covers IDs 101 through 2914. It excludes the 100 trial records.
+Keep these IDs when splitting by target. The filename prefix `Climate_Change`
+stands for the full target “Climate Change is a Real Concern”.
+
+| Target | Original IDs | Records |
+|---|---|---:|
+| Atheism | 101–613 | 513 |
+| Climate Change is a Real Concern | 614–1008 | 395 |
+| Feminist Movement | 1009–1672 | 664 |
+| Hillary Clinton | 1673–2311 | 639 |
+| Legalization of Abortion | 2312–2914 | 603 |
+
+Check that each ID appears exactly once in each file and that every source record
+in the indicated ranges has a match. Cluster numbers are local to a target.
 
 ---
 
