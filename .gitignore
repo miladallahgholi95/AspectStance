@@ -1,0 +1,13 @@
+# Files created by the operating system
+desktop.ini
+Thumbs.db
+.DS_Store
+
+# Temporary Office files
+~$*
+
+# Source posts and stance labels must not be published here
+*_test_posts_for_gloss.xlsx
+raw_train_*.csv
+raw_val_*.csv
+raw_test_*.csv

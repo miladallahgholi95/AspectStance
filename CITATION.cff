@@ -1,0 +1,21 @@
+cff-version: 1.2.0
+message: If you use these files, please cite the paper and the two source datasets.
+type: dataset
+title: "AspectStance: glosses and cluster assignments"
+authors:
+  - family-names: Allahgholi
+    given-names: Milad
+    affiliation: School of Computer Engineering, Iran University of Science and Technology
+  - family-names: Rahmani
+    given-names: Hossein
+    affiliation: School of Computer Engineering, Iran University of Science and Technology
+repository-code: https://github.com/miladallahgholi95/AspectStance
+preferred-citation:
+  type: unpublished
+  title: "AspectStance: Improving Target-Level Stance Detection with Unsupervised Cluster Features"
+  authors:
+    - family-names: Allahgholi
+      given-names: Milad
+    - family-names: Rahmani
+      given-names: Hossein
+  notes: Manuscript under review
