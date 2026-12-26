@@ -31,7 +31,7 @@ SEMEVAL_FILES = {
 
 # Section 5.4 and Table 14
 SEEDS = range(10)
-GENERATION = {"temperature": 0.1, "reasoning": {"effort": "high"}}
+GENERATION = {"reasoning": {"effort": "high"}}
 THEME_GENERATION = {"reasoning": {"effort": "max"}}
 EMBEDDING_DIMENSIONS = 1024
 UMAP = {

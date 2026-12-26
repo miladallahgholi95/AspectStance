@@ -172,10 +172,10 @@ their library defaults.
 
 | Step | Setting |
 |---|---|
-| Glosses, prompting baselines, and cluster names | `gpt-6-luna`, temperature 0.1 |
+| Glosses, prompting baselines, and cluster names | `gpt-6-luna`, high reasoning effort, default temperature |
 | Assessment of cluster themes | `gpt-6.3-astra`, maximum reasoning effort |
 | Embeddings | `voyage-4-large`, 1,024 dimensions |
-| UMAP | 20 dimensions, 15 neighbors, minimum distance 0.1, cosine distance |
+| UMAP | 20 dimensions, 15 neighbors, minimum distance 0.1, cosine distance, `compatibility_layout=True` |
 | K-means | K from 2 to 30, highest mean cosine silhouette |
 | KNN | 5 neighbors, uniform votes |
 | XGBoost | 100 rounds, depth 6, learning rate 0.3 |
@@ -186,11 +186,7 @@ their library defaults.
 
 ## Details that the paper leaves open
 
-- **Reasoning effort.** GPT-6 Luna is called with high effort and temperature 0.1. OpenAI advises
-  leaving out the temperature when reasoning is on. If the API rejects the request, delete
-  `temperature` from `GENERATION` in `config.py`.
 - **Embeddings.** The requests to Voyage AI do not set `input_type`, neither for posts nor for glosses.
-- **UMAP.** `config.py` sets `compatibility_layout` to `True`. The paper does not list this parameter.
 - **Seeds.** The run seed is used for UMAP, K-means, XGBoost, and the random forest. The random centers
   depend on the seed and the number of the draw.
 - **Cluster numbers.** Cluster 1 is the largest, as in Tables 6 and 7.
