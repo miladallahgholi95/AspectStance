@@ -1,9 +1,9 @@
 # Implementation of AspectStance
 
 This folder contains the code for *AspectStance: Improving Target-Level Stance Detection with
-Unsupervised Cluster Features*. It covers the whole study: writing the glosses, extracting the
-embeddings, learning the clusters, predicting the stance, running the baselines, and building the
-tables of the results section.
+Unsupervised Cluster Features*. It writes the glosses, extracts the embeddings, learns the clusters,
+predicts the stance, runs the baselines and ablations, and calculates the reported scores and
+statistics.
 
 [Setup](#setup) ·
 [Data](#data) ·
@@ -64,7 +64,7 @@ python main.py few-shot     # 4. prompting baseline with retrieved examples
 python main.py report       # 5. build the tables
 ```
 
-Every command except `report` accepts `--target`, and `run` also accepts `--seeds`. A small first
+These commands accept `--target`, except `report`, and `run` also accepts `--seeds`. A small first
 run looks like this:
 
 ```bash
@@ -84,16 +84,20 @@ skipped when a run is started again. To repeat a run, delete its folder in `resu
 python main.py glosses          # write new glosses
 python main.py name-clusters    # name each cluster (Section 4.4)
 python main.py assess-themes    # assess the common theme of each cluster (Appendix E)
+python main.py describe         # describe the training glosses and clusters
 ```
 
 - `glosses` only writes files that do not exist yet. Set `GLOSS_DIR` in `.env` to an empty folder to
   generate your own set.
 - `name-clusters` and `assess-themes` read the released clusters. Set `ASPECT_DIR=results/Aspects` to
   use the clusters of your own run, which `report` saves there.
+- `describe` needs only the training posts and makes no API calls. It adds the theme coverage when
+  `assess-themes` has been run for at least one target. The clusters of indirect mentions are those of
+  Table 7, so that comparison applies to the released clusters only.
 
 ### Results
 
-`report` prints each table and saves it in `results/report/`.
+`report` and `describe` print each table and save it in `results/report/`.
 
 | File | Content | In the paper |
 |---|---|---|
@@ -103,6 +107,9 @@ python main.py assess-themes    # assess the common theme of each cluster (Appen
 | `paired_differences.csv` | bootstrap intervals and leave-one-target-out range | Table 4, Section 6.1 |
 | `confusion_matrices.csv`, `class_scores.csv` | errors and F1 of each class for Full | Figure 4 |
 | `stored_partitions.csv` | number of clusters and silhouette of the best run | Tables 6 and 7 |
+| `gloss_statistics.csv` | length, formulaic openings, and evaluative wording of the glosses | Sections 4.1 and 6.5 |
+| `indirect_clusters.csv` | clusters of indirect mentions compared with the others | Section 6.3, Appendix E |
+| `theme_counts.csv`, `theme_coverage.csv` | posts that match the theme of their cluster | Figure 6 |
 
 The silhouette of every K (Figure 5) is in `results/<benchmark>/<target>/seed_<n>/silhouettes.csv`.
 
@@ -142,6 +149,7 @@ Leave out both gloss arguments to get AspectStance-Lite.
 | Section 5.2, Eq. 12 | `evaluation.py` | F1 scores and paired bootstrap |
 | Section 5.3 | `experiment.py`, `prompting.py` | ablations, controls, and baselines |
 | Section 6, Appendix C | `report.py` | tables |
+| Sections 4.1, 6.3, and 6.5, Appendix E | `descriptives.py` | statistics of the glosses and clusters |
 | Figure 2, Appendix A | `prompts.py`, `templates/` | prompts, word for word |
 
 `config.py` holds the settings, `llm.py` sends the requests to the language model, and `main.py` is the
@@ -184,8 +192,10 @@ their library defaults.
 - **Few-shot examples.** They are grouped by label, with the most similar post first.
 - **Invalid answers.** An answer without a gloss or a valid label is requested again, up to three
   attempts in total.
-- **Manual steps.** The second name request for seven clusters and the manual evaluation of the
-  clusters were done by hand and are not part of the code.
+- **Not in the code.** The code does not include the second name request for seven clusters, the manual
+  evaluation of the clusters, or the cost estimate. It writes the numbers behind the figures but does
+  not draw them.
 
-The code was checked offline with stand-in embeddings and answers. The scores in the paper have not
-been recomputed with this version, and new API calls can return different glosses and labels.
+The code was checked offline with stand-in embeddings and answers. The gloss statistics from
+`describe` match the paper. The scores have not been recomputed with this version, and new API calls
+can return different glosses and labels.

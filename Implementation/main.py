@@ -4,6 +4,7 @@ import argparse
 
 import config
 from dataset import TARGETS, load_split
+from descriptives import write_descriptives
 from embeddings import embed, embed_column, embed_target
 from enrichment import save_glosses, write_glosses
 from experiment import run_target
@@ -20,6 +21,8 @@ def main():
     args = parse_arguments()
     if args.command == "report":
         write_report()
+    elif args.command == "describe":
+        write_descriptives()
     elif args.command == "predict":
         predict(TARGET_BY_KEY[args.target], args.posts, args.lite)
     else:
@@ -80,6 +83,7 @@ def parse_arguments():
             command.add_argument("--seeds", nargs="+", type=int, default=config.SEEDS)
 
     commands.add_parser("report", help="write the tables of the paper from the saved results")
+    commands.add_parser("describe", help="describe the training glosses and the clusters in ASPECT_DIR")
 
     command = commands.add_parser("predict", help="predict the stance and cluster of new posts")
     command.add_argument("target", choices=keys, metavar="TARGET")

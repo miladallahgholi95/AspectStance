@@ -28,7 +28,10 @@ def write_report():
         "class_scores": pd.DataFrame([class_scores(target) for target in targets]),
         "stored_partitions": pd.DataFrame([store_partition(target) for target in targets]),
     }
+    save_tables(tables)
 
+
+def save_tables(tables):
     folder = config.RESULTS_DIR / "report"
     folder.mkdir(parents=True, exist_ok=True)
     for name, table in tables.items():
