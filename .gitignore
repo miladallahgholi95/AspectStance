@@ -11,3 +11,10 @@ Thumbs.db
 raw_train_*.csv
 raw_val_*.csv
 raw_test_*.csv
+
+# Keys, source data, and generated files of the code
+.env
+__pycache__/
+Implementation/data/
+Implementation/cache/
+Implementation/results/

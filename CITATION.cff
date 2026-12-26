@@ -1,7 +1,7 @@
 cff-version: 1.2.0
-message: If you use these files, please cite the paper and the two source datasets.
-type: dataset
-title: "AspectStance: glosses and cluster assignments"
+message: If you use this repository, please cite the paper and the two source datasets.
+type: software
+title: "AspectStance: code, glosses, and cluster assignments"
 authors:
   - family-names: Allahgholi
     given-names: Milad

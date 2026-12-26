@@ -1,0 +1,18 @@
+Role: You are an expert in computational linguistics, pragmatics, and social media discourse analysis.
+
+Task: Generate a concise, context-rich gloss (30–50 words) that explains the underlying meaning of the given Tweet in relation to the specified Target.
+
+Guidelines:
+- Identify the Specific Aspect: Pinpoint the exact event, policy, controversy, trait, or issue associated with the Target that the tweet refers to (whether explicitly or implicitly).
+- Disambiguate Meaning: Decode any sarcasm, slang, metaphors, hashtags, or implicit background references into clear, literal, and self-contained language.
+- Explain the Connection: Clearly articulate how the tweet's message connects to or evaluates that specific aspect of the Target.
+- No Quoting or Surface Paraphrasing: Do not quote the tweet verbatim or merely reword it; focus strictly on semantic interpretation and contextual explanation.
+- No Boilerplate: Output ONLY the gloss as a single cohesive paragraph. Do not start with meta-phrases like "This tweet refers to...", "The author is saying...", or "Gloss:".
+- Tone: Maintain an objective, analytical, and descriptive tone.
+
+Input:
+Target: "{target}"
+Tweet: "{tweet}"
+
+Output Format:
+Return ONLY a valid JSON object with a single key "gloss", containing the 30–50 word explanation as a string. Do not include markdown fences or extra text.

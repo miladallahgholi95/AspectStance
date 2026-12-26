@@ -15,11 +15,12 @@ take the same stance toward a target and still discuss different aspects of it. 
 the training posts of each target without using stance labels, treats the resulting clusters as
 latent aspects, and gives a supervised classifier the cluster of each post as a feature.
 
-This repository contains the data created for the paper: a **gloss** for every training and test post,
-and the **cluster** of every training post.
+This repository contains a **gloss** for every training and test post, the **cluster** of every training
+post, and the **code** of the method and the experiments.
 
 [Contents](#contents) ·
 [Quick start](#quick-start) ·
+[Code](#running-the-code) ·
 [Statistics](#statistics) ·
 [Source data](#matching-the-files-to-the-source-data) ·
 [Method](#method) ·
@@ -41,6 +42,7 @@ AspectStance/
 ├── Aspects/
 │   ├── PStance/         <target>_Aspects.csv
 │   └── SemEval/         <target>_Aspects.xlsx
+├── Implementation/      code, settings, and prompts
 ├── CITATION.cff
 └── README.md
 ```
@@ -84,6 +86,26 @@ print(train["Aspect"].value_counts())  # posts per cluster
 ```
 
 The folder is `PStance` or `SemEval`, and the target is one of the file prefixes in the next table.
+
+## Running the code
+
+The code is in [`Implementation/`](Implementation/). It needs the posts of the two benchmarks and API keys
+for OpenAI and Voyage AI.
+
+```bash
+cd Implementation
+pip install -r requirements.txt
+cp .env.example .env        # add your API keys
+
+python main.py embed        # extract the embeddings
+python main.py run          # AspectStance, ablations, and logistic regression
+python main.py zero-shot    # prompting baselines
+python main.py few-shot
+python main.py report       # tables of the paper
+```
+
+The [README of the code](Implementation/README.md) explains where to put the data, how to predict the
+stance of a new post, and which file implements each section of the paper.
 
 ## Statistics
 
@@ -207,7 +229,7 @@ scores by target and the confidence intervals are given in the paper.
 > [!NOTE]
 > The test glosses in this repository were written in a separate step, after the training glosses. They
 > follow the same instruction and format, and stance labels were not used to write them. The scores above
-> have not been recalculated with these files.
+> are those of the paper. They have not been recalculated with these files or with the current code.
 
 ## Limitations
 
@@ -220,10 +242,9 @@ scores by target and the confidence intervals are given in the paper.
   does not confirm the claim.
 - The results cover eight English-language targets with labeled training data.
 
-The repository does not contain the code that generates the glosses or fits the models, the embeddings,
-the clusters of the test posts, or individual predictions. The target scores, the confusion matrices, the
-settings, and a script that recalculates the reported averages are in the supplementary material of the
-paper (Online Resource 1).
+The repository does not contain the embeddings, the clusters of the test posts, or individual predictions.
+The target scores, the confusion matrices, the settings, and a script that recalculates the reported
+averages are in the supplementary material of the paper (Online Resource 1).
 
 ## Citation
 

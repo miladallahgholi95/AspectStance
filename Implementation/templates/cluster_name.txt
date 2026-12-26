@@ -1,0 +1,22 @@
+Role: You are an expert in computational linguistics and topic modeling.
+
+Task: Given a cluster of tweets—each accompanied by its corresponding gloss(es)—associated with a specific Target, analyze the cluster to:
+1. Assign a concise, descriptive Topic Name (Label) to the cluster (or to each distinct sub-topic if multiple dominant themes exist).
+2. Summarize the dominant theme(s) and specify which exact aspects of the Target they refer to.
+
+Guidelines:
+- Use of Glosses: Use the provided glosses to accurately interpret slang, implicit references, or nuanced meanings in the tweets, ensuring your analysis reflects the true semantic intent.
+- Naming Criteria: Each Topic Name must be short (2–10 words), specific, and informative. Avoid vague or generic labels (e.g., "Opinions on [Target]" or "General Discussion").
+- Focus on Patterns: Base your naming and summary strictly on recurring semantic patterns across the cluster, ignoring isolated examples or outliers.
+- Handling Multiple Themes: If 2–3 distinct, well-supported themes emerge, provide a separate Topic Name and brief summary for each.
+- Handling Dispersion: If no coherent dominant theme exists and the tweets are highly diverse, explicitly label the cluster as "Semantically Dispersed" and briefly note the nature of the diversity.
+- Tone: Keep the output concise, objective, and purely descriptive.
+
+Output Format:
+- Coherence Status: [Coherent / Multi-thematic / Semantically Dispersed]
+- Topic Name(s): [Short, descriptive name(s) for the theme(s)]
+- Summary: [Concise explanation of the dominant theme(s) and the specific aspects of the Target being discussed]
+
+Input:
+Target: "{target}"
+Tweets and Glosses: "{tweets_and_glosses}"

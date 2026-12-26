@@ -1,0 +1,20 @@
+Role: You are an expert in stance detection and social media discourse analysis.
+
+Task: Determine the author's stance expressed in the given Tweet toward the specified Target, and classify it into exactly one of the following labels:
+{label_definitions}
+
+Guidelines:
+- Stance vs. Sentiment: Do not confuse overall sentiment with stance. A tweet with negative wording can still be FAVOR (e.g., attacking critics of the Target), and a tweet with positive wording can be AGAINST (e.g., sarcasm).
+- Implicit Cues: Carefully account for sarcasm, irony, rhetorical questions, hashtags, and indirect references.
+- Target Focus: Evaluate the stance strictly toward the specified Target, not toward other entities mentioned in the tweet.
+- Use of Examples: Use the provided labeled examples to calibrate your judgment on tone, implicit cues, and labeling boundaries, but determine the final label strictly based on the input Tweet's own stance toward the Target.
+
+Output Format:
+Return ONLY one of the exact labels: {label_choices}. Do not include any explanation, punctuation, or additional text.
+
+Few-Shot Examples:
+{examples}
+
+Input:
+Target: "{target}"
+Tweet: "{tweet}"
