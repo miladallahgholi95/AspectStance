@@ -59,8 +59,12 @@ def load_split(target, split):
 
 def load_clusters(target):
     """Return the training posts and glosses with their cluster in the stored Full partition."""
-    path = next((config.ASPECT_DIR / target.benchmark).glob(f"{target.key}_Aspects.*"))
-    return _join(load_split(target, "Train"), _read_table(path), f"{target.key} clusters")
+    matches = sorted((config.ASPECT_DIR / target.benchmark).glob(f"{target.key}_Aspects.*"))
+    if not matches:
+        raise FileNotFoundError(
+            f"No cluster file found for {target.key} in {config.ASPECT_DIR / target.benchmark}"
+        )
+    return _join(load_split(target, "Train"), _read_table(matches[0]), f"{target.key} clusters")
 
 
 def gloss_path(target, split):

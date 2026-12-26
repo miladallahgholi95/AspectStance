@@ -5,17 +5,31 @@ title: "AspectStance: code, glosses, and cluster assignments"
 authors:
   - family-names: Allahgholi
     given-names: Milad
-    affiliation: School of Computer Engineering, Iran University of Science and Technology
+    email: milad_allahgholi@comp.iust.ac.ir
+    affiliation: School of Computer Engineering, Iran University of Science and Technology, Tehran, Iran
   - family-names: Rahmani
     given-names: Hossein
-    affiliation: School of Computer Engineering, Iran University of Science and Technology
+    email: h_rahmani@iust.ac.ir
+    affiliation: School of Computer Engineering, Iran University of Science and Technology, Tehran, Iran
 repository-code: https://github.com/miladallahgholi95/AspectStance
+keywords:
+  - stance detection
+  - latent aspects
+  - cluster features
+  - large language models
+  - text enrichment
+  - social media
 preferred-citation:
   type: unpublished
   title: "AspectStance: Improving Target-Level Stance Detection with Unsupervised Cluster Features"
   authors:
     - family-names: Allahgholi
       given-names: Milad
+      email: milad_allahgholi@comp.iust.ac.ir
+      affiliation: School of Computer Engineering, Iran University of Science and Technology, Tehran, Iran
     - family-names: Rahmani
       given-names: Hossein
+      email: h_rahmani@iust.ac.ir
+      affiliation: School of Computer Engineering, Iran University of Science and Technology, Tehran, Iran
+  year: 2026
   notes: Manuscript under review

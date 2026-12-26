@@ -144,19 +144,23 @@ def class_scores(target):
 def store_partition(target):
     """Save the Full partition with the highest silhouette, in the format of the Aspects folder."""
     curves = load_runs(target, "silhouettes")
-    best = {system: curve.loc[curve["Silhouette"].idxmax()] for system, curve in curves.groupby("System")}
+    best = {
+        system: curve.sort_values(["Silhouette", "K", "Seed"], ascending=[False, False, True]).iloc[0]
+        for system, curve in curves.groupby("System")
+    }
 
+    seed = int(best[FULL]["Seed"])
     path = config.RESULTS_DIR / "Aspects" / target.benchmark / f"{target.key}_Aspects.csv"
     path.parent.mkdir(parents=True, exist_ok=True)
-    clusters = pd.read_csv(results_folder(target, f"seed_{best[FULL]['Seed']}") / "clusters.csv")
+    clusters = pd.read_csv(results_folder(target, f"seed_{seed}") / "clusters.csv")
     clusters.to_csv(path, index=False)
 
     return {
         "Target": target.key,
-        "Seed": best[FULL]["Seed"],
-        "Full K": best[FULL]["K"],
+        "Seed": seed,
+        "Full K": int(best[FULL]["K"]),
         "Full silhouette": best[FULL]["Silhouette"],
-        "Lite K": best[LITE]["K"],
+        "Lite K": int(best[LITE]["K"]),
         "Lite silhouette": best[LITE]["Silhouette"],
     }
 

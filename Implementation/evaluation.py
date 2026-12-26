@@ -57,5 +57,5 @@ def _weighted_f1_avg(weights, stances, predictions):
         gold, predicted = stances == label, predictions == label
         correct = weights @ (gold & predicted).T
         total = weights @ predicted.T + (weights @ gold)[:, None]
-        scores.append(200 * correct / total)
+        scores.append(np.divide(200 * correct, total, out=np.zeros_like(correct, dtype=float), where=total > 0))
     return np.mean(scores, axis=(0, 2))

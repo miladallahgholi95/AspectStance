@@ -43,8 +43,8 @@ def gloss_statistics(posts):
 
 def _describe_glosses(posts):
     words = posts["Gloss"].str.split().str.len()
-    in_gloss = posts["Gloss"].str.contains(EVALUATIVE_WORD)
-    in_post = posts["Post"].str.contains(EVALUATIVE_WORD)
+    in_gloss = posts["Gloss"].str.contains(EVALUATIVE_WORD, na=False)
+    in_post = posts["Post"].str.contains(EVALUATIVE_WORD, na=False)
     return {
         "Glosses": len(posts),
         "Min words": words.min(),
@@ -52,7 +52,7 @@ def _describe_glosses(posts):
         "Median": words.median(),
         "Q3": words.quantile(0.75),
         "Max words": words.max(),
-        "Formulaic openings": posts["Gloss"].str.contains(FORMULAIC_OPENING).sum(),
+        "Formulaic openings": posts["Gloss"].str.contains(FORMULAIC_OPENING, na=False).sum(),
         "Evaluative glosses": in_gloss.sum(),
         "Evaluative posts": in_post.sum(),
         "Evaluative gloss only": (in_gloss & ~in_post).sum(),
