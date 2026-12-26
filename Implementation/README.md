@@ -2,8 +2,8 @@
 
 This folder contains the code for *AspectStance: Improving Target-Level Stance Detection with
 Unsupervised Cluster Features*. It writes the glosses, extracts the embeddings, learns the clusters,
-predicts the stance, runs the baselines and ablations, and calculates the reported scores and
-statistics.
+predicts the stance, runs the baselines and ablations, and calculates the scores and statistics of the
+experiments.
 
 [Setup](#setup) ·
 [Data](#data) ·
@@ -11,7 +11,8 @@ statistics.
 [New posts](#predicting-the-stance-of-a-new-post) ·
 [Code and paper](#where-to-find-each-part-of-the-paper) ·
 [Settings](#settings) ·
-[Open details](#details-that-the-paper-leaves-open)
+[Open details](#details-that-the-paper-leaves-open) ·
+[Reported scores](#relation-to-the-reported-scores)
 
 ## Setup
 
@@ -26,7 +27,7 @@ Then open `.env` and add your keys:
 
 | Key | Used for |
 |---|---|
-| `OPENAI_API_KEY` | glosses, prompting baselines, and cluster names |
+| `OPENAI_API_KEY` | glosses, prompting baselines, cluster names, and the assessment of cluster themes |
 | `VOYAGE_API_KEY` | embeddings |
 
 The same file sets the model names and the folders. The defaults work without changes.
@@ -171,6 +172,8 @@ their library defaults.
 
 | Step | Setting |
 |---|---|
+| Glosses, prompting baselines, and cluster names | `gpt-6-luna`, temperature 0.1 |
+| Assessment of cluster themes | `gpt-6.3-astra`, maximum reasoning effort |
 | Embeddings | `voyage-4-large`, 1,024 dimensions |
 | UMAP | 20 dimensions, 15 neighbors, minimum distance 0.1, cosine distance |
 | K-means | K from 2 to 30, highest mean cosine silhouette |
@@ -186,6 +189,8 @@ their library defaults.
 - **Reasoning effort.** GPT-6 Luna is called with high effort and temperature 0.1. OpenAI advises
   leaving out the temperature when reasoning is on. If the API rejects the request, delete
   `temperature` from `GENERATION` in `config.py`.
+- **Embeddings.** The requests to Voyage AI do not set `input_type`, neither for posts nor for glosses.
+- **UMAP.** `config.py` sets `compatibility_layout` to `True`. The paper does not list this parameter.
 - **Seeds.** The run seed is used for UMAP, K-means, XGBoost, and the random forest. The random centers
   depend on the seed and the number of the draw.
 - **Cluster numbers.** Cluster 1 is the largest, as in Tables 6 and 7.
@@ -196,6 +201,9 @@ their library defaults.
   evaluation of the clusters, or the cost estimate. It writes the numbers behind the figures but does
   not draw them.
 
-The code was checked offline with stand-in embeddings and answers. The gloss statistics from
-`describe` match the paper. The scores have not been recomputed with this version, and new API calls
-can return different glosses and labels.
+## Relation to the reported scores
+
+The scores in the paper come from the experiments reported there. They have not been recalculated with
+this version of the code or with the test glosses in this repository. This version was checked offline
+with stand-in embeddings and answers, and the gloss statistics from `describe` match the paper. New API
+calls can return different glosses and labels, so a new run can give different scores.

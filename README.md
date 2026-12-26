@@ -5,11 +5,6 @@
 Milad Allahgholi and Hossein Rahmani<br>
 School of Computer Engineering, Iran University of Science and Technology, Tehran, Iran
 
-![Posts](https://img.shields.io/badge/glossed_posts-23%2C444-194965)
-![Targets](https://img.shields.io/badge/targets-8-194965)
-![Benchmarks](https://img.shields.io/badge/benchmarks-P--Stance_%7C_SemEval--2016-194965)
-![Paper](https://img.shields.io/badge/paper-under_review-8a6d3b)
-
 Stance detection determines whether the author of a text supports or opposes a target. Two posts can
 take the same stance toward a target and still discuss different aspects of it. AspectStance groups
 the training posts of each target without using stance labels, treats the resulting clusters as
@@ -194,11 +189,13 @@ flowchart LR
 3. **Clustering.** The vectors are scaled to unit length and grouped with K-means. The number of
    clusters is chosen between 2 and 30 by the highest mean cosine silhouette. Stance labels are not used.
 4. **Stance prediction.** An ensemble of k-nearest neighbors, XGBoost, and a random forest receives the
-   40 original coordinates and a one-hot vector for the cluster. The three predicted distributions are
-   averaged with equal weights.
+   40 coordinates before scaling and a one-hot vector for the cluster. The three predicted distributions
+   are averaged with equal weights.
 
 A new post is projected with the same UMAP mapping and assigned to the nearest cluster center. After
-clustering, GPT-6 Luna also generates a name for each cluster. The names are not used for prediction.
+clustering, GPT-6 Luna also generates a name for each cluster. A second model, GPT-6.3 Astra, is used only
+to assess the common theme of each cluster (Appendix E of the paper). Neither the names nor this
+assessment is used for prediction.
 
 AspectStance-Full uses all four steps. AspectStance-Lite omits the gloss and forms its own clusters from
 the posts alone. The clusters of Lite are not part of this repository.
@@ -227,9 +224,10 @@ refits. Random centers are averaged over 50 runs per target. Each prompting base
 scores by target and the confidence intervals are given in the paper.
 
 > [!NOTE]
-> The test glosses in this repository were written in a separate step, after the training glosses. They
-> follow the same instruction and format, and stance labels were not used to write them. The scores above
-> are those of the paper. They have not been recalculated with these files or with the current code.
+> The scores above come from the experiments reported in the paper. The test glosses in this repository
+> were written in a separate step, after the training glosses. They follow the same instruction and format,
+> and stance labels were not used to write them. The scores have not been recalculated with these test
+> glosses or with the current version of the code, so a new run can give different values.
 
 ## Limitations
 
